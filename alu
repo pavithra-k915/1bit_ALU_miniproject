@@ -1,0 +1,240 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_008135D8 .scope module, "tb_alu_1bit" "tb_alu_1bit" 2 1;
+ .timescale 0 0;
+v0081E608_0 .var "A", 0 0;
+v0081E348_0 .var "B", 0 0;
+v0081E6B8_0 .var "Cin", 0 0;
+v0081E710_0 .net "Cout", 0 0, v0081ED40_0; 1 drivers
+v0081E768_0 .net "Result", 0 0, v0081EF50_0; 1 drivers
+v0081FB90_0 .var "Sel", 2 0;
+S_00812B38 .scope module, "uut" "alu_1bit" 2 8, 3 1, S_008135D8;
+ .timescale 0 0;
+L_0090E3F8 .functor AND 1, v0081E608_0, v0081E348_0, C4<1>, C4<1>;
+L_0090E580 .functor OR 1, v0081E608_0, v0081E348_0, C4<0>, C4<0>;
+L_0090E238 .functor AND 1, v0081E608_0, v0081E348_0, C4<1>, C4<1>;
+L_0090E510 .functor NOT 1, L_0090E238, C4<0>, C4<0>, C4<0>;
+L_00820878 .functor OR 1, v0081E608_0, v0081E348_0, C4<0>, C4<0>;
+L_008208B0 .functor NOT 1, L_00820878, C4<0>, C4<0>, C4<0>;
+L_00820840 .functor XOR 1, v0081E608_0, v0081E348_0, C4<0>, C4<0>;
+L_008208E8 .functor XOR 1, L_00820840, v0081E6B8_0, C4<0>, C4<0>;
+L_00820920 .functor AND 1, v0081E608_0, v0081E348_0, C4<1>, C4<1>;
+L_00820990 .functor AND 1, v0081E348_0, v0081E6B8_0, C4<1>, C4<1>;
+L_00820760 .functor OR 1, L_00820920, L_00820990, C4<0>, C4<0>;
+L_00820728 .functor AND 1, v0081E608_0, v0081E6B8_0, C4<1>, C4<1>;
+L_00820798 .functor OR 1, L_00820760, L_00820728, C4<0>, C4<0>;
+L_00820958 .functor NOT 1, v0081E348_0, C4<0>, C4<0>, C4<0>;
+L_008207D0 .functor XOR 2, L_0081F6C0, L_0081F1F0, C4<00>, C4<00>;
+L_00820A38 .functor XOR 2, L_008207D0, C4<01>, C4<00>, C4<00>;
+L_00820B18 .functor AND 2, L_0081F8D0, L_0081FAE0, C4<11>, C4<11>;
+L_008206F0 .functor AND 2, L_0081F248, C4<01>, C4<11>, C4<11>;
+L_00820CA0 .functor OR 2, L_00820B18, L_008206F0, C4<00>, C4<00>;
+L_00853148 .functor AND 2, L_0081F2A0, C4<01>, C4<11>, C4<11>;
+L_00852E70 .functor OR 2, L_00820CA0, L_00853148, C4<00>, C4<00>;
+v0090AAB8_0 .net "A", 0 0, v0081E608_0; 1 drivers
+v0090AB10_0 .net "B", 0 0, v0081E348_0; 1 drivers
+v0090A958_0 .net "B_inv", 0 0, L_00820958; 1 drivers
+v0081F058_0 .net "Cin", 0 0, v0081E6B8_0; 1 drivers
+v0081ED40_0 .var "Cout", 0 0;
+v0081EF50_0 .var "Result", 0 0;
+v0081EFA8_0 .net "Sel", 2 0, v0081FB90_0; 1 drivers
+v0081EC90_0 .net *"_s12", 0 0, L_00820840; 1 drivers
+v0081ECE8_0 .net *"_s16", 0 0, L_00820920; 1 drivers
+v0081EDF0_0 .net *"_s18", 0 0, L_00820990; 1 drivers
+v0081F108_0 .net *"_s20", 0 0, L_00820760; 1 drivers
+v0081ED98_0 .net *"_s22", 0 0, L_00820728; 1 drivers
+v0081EE48_0 .net *"_s28", 1 0, L_0081F6C0; 1 drivers
+v0081EEF8_0 .net *"_s31", 0 0, C4<0>; 1 drivers
+v0081F000_0 .net *"_s32", 1 0, L_0081F1F0; 1 drivers
+v0081EEA0_0 .net *"_s35", 0 0, C4<0>; 1 drivers
+v0081F0B0_0 .net *"_s36", 1 0, L_008207D0; 1 drivers
+v0081E870_0 .net *"_s38", 1 0, C4<01>; 1 drivers
+v0081E3A0_0 .net *"_s4", 0 0, L_0090E238; 1 drivers
+v0081E920_0 .net *"_s40", 1 0, L_00820A38; 1 drivers
+v0081E3F8_0 .net *"_s44", 1 0, L_0081F8D0; 1 drivers
+v0081E190_0 .net *"_s47", 0 0, C4<0>; 1 drivers
+v0081E298_0 .net *"_s48", 1 0, L_0081FAE0; 1 drivers
+v0081EBE0_0 .net *"_s51", 0 0, C4<0>; 1 drivers
+v0081E978_0 .net *"_s52", 1 0, L_00820B18; 1 drivers
+v0081EB88_0 .net *"_s54", 1 0, L_0081F248; 1 drivers
+v0081E1E8_0 .net *"_s57", 0 0, C4<0>; 1 drivers
+v0081E450_0 .net *"_s58", 1 0, C4<01>; 1 drivers
+v0081E240_0 .net *"_s60", 1 0, L_008206F0; 1 drivers
+v0081E9D0_0 .net *"_s62", 1 0, L_00820CA0; 1 drivers
+v0081EAD8_0 .net *"_s64", 1 0, L_0081F2A0; 1 drivers
+v0081EB30_0 .net *"_s67", 0 0, C4<0>; 1 drivers
+v0081E8C8_0 .net *"_s68", 1 0, C4<01>; 1 drivers
+v0081E4A8_0 .net *"_s70", 1 0, L_00853148; 1 drivers
+v0081E500_0 .net *"_s72", 1 0, L_00852E70; 1 drivers
+v0081EA80_0 .net *"_s8", 0 0, L_00820878; 1 drivers
+v0081E7C0_0 .net "and_out", 0 0, L_0090E3F8; 1 drivers
+v0081EA28_0 .net "carry", 0 0, L_00820798; 1 drivers
+v0081EC38_0 .net "nand_out", 0 0, L_0090E510; 1 drivers
+v0081E818_0 .net "nor_out", 0 0, L_008208B0; 1 drivers
+v0081E558_0 .net "or_out", 0 0, L_0090E580; 1 drivers
+v0081E2F0_0 .net "sub_carry", 0 0, L_0081F7C8; 1 drivers
+v0081E660_0 .net "sub_sum", 0 0, L_0081F198; 1 drivers
+v0081E5B0_0 .net "sum", 0 0, L_008208E8; 1 drivers
+E_00816C10/0 .event edge, v0081EFA8_0, v0081E7C0_0, v0081E558_0, v0081E5B0_0;
+E_00816C10/1 .event edge, v0081EA28_0, v0081E660_0, v0081E2F0_0, v0081EC38_0;
+E_00816C10/2 .event edge, v0081E818_0;
+E_00816C10 .event/or E_00816C10/0, E_00816C10/1, E_00816C10/2;
+L_0081F6C0 .concat [ 1 1 0 0], v0081E608_0, C4<0>;
+L_0081F1F0 .concat [ 1 1 0 0], L_00820958, C4<0>;
+L_0081F198 .part L_00820A38, 0, 1;
+L_0081F8D0 .concat [ 1 1 0 0], v0081E608_0, C4<0>;
+L_0081FAE0 .concat [ 1 1 0 0], L_00820958, C4<0>;
+L_0081F248 .concat [ 1 1 0 0], L_00820958, C4<0>;
+L_0081F2A0 .concat [ 1 1 0 0], v0081E608_0, C4<0>;
+L_0081F7C8 .part L_00852E70, 0, 1;
+    .scope S_00812B38;
+T_0 ;
+    %wait E_00816C10;
+    %load/v 8, v0081EFA8_0, 3;
+    %cmpi/u 8, 0, 3;
+    %jmp/1 T_0.0, 6;
+    %cmpi/u 8, 1, 3;
+    %jmp/1 T_0.1, 6;
+    %cmpi/u 8, 2, 3;
+    %jmp/1 T_0.2, 6;
+    %cmpi/u 8, 3, 3;
+    %jmp/1 T_0.3, 6;
+    %cmpi/u 8, 4, 3;
+    %jmp/1 T_0.4, 6;
+    %cmpi/u 8, 5, 3;
+    %jmp/1 T_0.5, 6;
+    %set/v v0081EF50_0, 0, 1;
+    %set/v v0081ED40_0, 0, 1;
+    %jmp T_0.7;
+T_0.0 ;
+    %load/v 8, v0081E7C0_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %set/v v0081ED40_0, 0, 1;
+    %jmp T_0.7;
+T_0.1 ;
+    %load/v 8, v0081E558_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %set/v v0081ED40_0, 0, 1;
+    %jmp T_0.7;
+T_0.2 ;
+    %load/v 8, v0081E5B0_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %load/v 8, v0081EA28_0, 1;
+    %set/v v0081ED40_0, 8, 1;
+    %jmp T_0.7;
+T_0.3 ;
+    %load/v 8, v0081E660_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %load/v 8, v0081E2F0_0, 1;
+    %set/v v0081ED40_0, 8, 1;
+    %jmp T_0.7;
+T_0.4 ;
+    %load/v 8, v0081EC38_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %set/v v0081ED40_0, 0, 1;
+    %jmp T_0.7;
+T_0.5 ;
+    %load/v 8, v0081E818_0, 1;
+    %set/v v0081EF50_0, 8, 1;
+    %set/v v0081ED40_0, 0, 1;
+    %jmp T_0.7;
+T_0.7 ;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_008135D8;
+T_1 ;
+    %vpi_call 2 18 "$dumpfile", "alu_1bit.vcd";
+    %vpi_call 2 19 "$dumpvars", 1'sb0, S_008135D8;
+    %set/v v0081E608_0, 0, 1;
+    %set/v v0081E348_0, 0, 1;
+    %set/v v0081E6B8_0, 0, 1;
+    %set/v v0081FB90_0, 0, 3;
+    %delay 10, 0;
+    %movi 8, 1, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 2, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 3, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 4, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 5, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %set/v v0081E608_0, 0, 1;
+    %set/v v0081E348_0, 1, 1;
+    %set/v v0081E6B8_0, 0, 1;
+    %set/v v0081FB90_0, 0, 3;
+    %delay 10, 0;
+    %movi 8, 1, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 2, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 3, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 4, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 5, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %set/v v0081E608_0, 1, 1;
+    %set/v v0081E348_0, 0, 1;
+    %set/v v0081E6B8_0, 1, 1;
+    %set/v v0081FB90_0, 0, 3;
+    %delay 10, 0;
+    %movi 8, 1, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 2, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 3, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 4, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 5, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %set/v v0081E608_0, 1, 1;
+    %set/v v0081E348_0, 1, 1;
+    %set/v v0081E6B8_0, 1, 1;
+    %set/v v0081FB90_0, 0, 3;
+    %delay 10, 0;
+    %movi 8, 1, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 2, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 3, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 4, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %movi 8, 5, 3;
+    %set/v v0081FB90_0, 8, 3;
+    %delay 10, 0;
+    %vpi_call 2 70 "$finish";
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_alu_1bit.v";
+    "alu_1bit.v";
